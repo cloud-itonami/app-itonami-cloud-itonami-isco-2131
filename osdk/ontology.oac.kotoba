@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2131
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.biologyresearchsupport.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2131")
+  (:iri-base "https://itonami.cloud/ns/biology-research-support#")
+
+  (class :biology-research-support/SpecimenRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:biology-research-support/DomainGovernedArtifact])
+    (:primary-key :biology-research-support/entityId)
+    (:required [:biology-research-support/entityId :biology-research-support/speciesName :biology-research-support/collectionDate :biology-research-support/latitude :biology-research-support/longitude :biology-research-support/isVerified])
+    (:invariant "HARD invariants (:hold, never overridable): no report may be approved without governor sign-off; no specimen record may be marked verified w")
+    (:meaning "independent-verification"))
+
+  (class :biology-research-support/EcologicalReport
+    (:extends [:kotoba/Resource])
+    (:implements [:biology-research-support/DomainGovernedArtifact])
+    (:primary-key :biology-research-support/entityId)
+    (:required [:biology-research-support/entityId :biology-research-support/reportTitle :biology-research-support/draftedAt :biology-research-support/reviewStatus :biology-research-support/specimenCount])
+    (:invariant "All proposals originate from the FieldAdvisor and must pass through the BiologyGovernor before any state transition is committed.")
+    (:meaning "proposal-originator"))
+
+  (class :biology-research-support/SpeciesAnomaly
+    (:extends [:kotoba/Resource])
+    (:implements [:biology-research-support/DomainGovernedArtifact])
+    (:primary-key :biology-research-support/entityId)
+    (:required [:biology-research-support/entityId :biology-research-support/anomalyType :biology-research-support/severity :biology-research-support/detectedAt :biology-research-support/isResolved])
+    (:invariant "Entries are immutable once written; no entry may be modified or deleted after recording.")
+    (:meaning "append-only-record"))
+
+  (class :biology-research-support/FieldEquipmentRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:biology-research-support/DomainGovernedArtifact])
+    (:primary-key :biology-research-support/entityId)
+    (:required [:biology-research-support/entityId :biology-research-support/equipmentType :biology-research-support/quantity :biology-research-support/requestedAt :biology-research-support/isApproved])
+    (:invariant "Every specimen record and anomaly must be associated with exactly one active HabitatZone.")
+    (:meaning "spatial-reference"))
+
+  (class :biology-research-support/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:biology-research-support/DomainGovernedArtifact])
+    (:primary-key :biology-research-support/entityId)
+    (:required [:biology-research-support/entityId :biology-research-support/actionType :biology-research-support/actorId :biology-research-support/occurredAt :biology-research-support/isImmutable])
+    (:invariant "No equipment request may be approved if the requested quantity exceeds available stock for the designated zone.")
+    (:meaning "resource-governance"))
+
+  (class :biology-research-support/HabitatZone
+    (:extends [:kotoba/Resource])
+    (:implements [:biology-research-support/DomainGovernedArtifact])
+    (:primary-key :biology-research-support/entityId)
+    (:required [:biology-research-support/entityId :biology-research-support/zoneName :biology-research-support/areaHectares :biology-research-support/conservationStatus :biology-research-support/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A defined geographic or ecological zone monitored for biodiversity research."))
+
+  (relation :biology-research-support/specimenBelongsToZone
+    (:from :biology-research-support/SpecimenRecord)
+    (:to :biology-research-support/HabitatZone)
+    (:foreign-key :biology-research-support/entityId))
+
+  (relation :biology-research-support/reportReferencesSpecimen
+    (:from :biology-research-support/EcologicalReport)
+    (:to :biology-research-support/SpecimenRecord)
+    (:foreign-key :biology-research-support/entityId))
+
+  (relation :biology-research-support/anomalyDetectedInZone
+    (:from :biology-research-support/SpeciesAnomaly)
+    (:to :biology-research-support/HabitatZone)
+    (:foreign-key :biology-research-support/entityId))
+
+  (relation :biology-research-support/ledgerEntryForReport
+    (:from :biology-research-support/AuditLedgerEntry)
+    (:to :biology-research-support/EcologicalReport)
+    (:foreign-key :biology-research-support/entityId))
+
+  (relation :biology-research-support/equipmentRequestForZone
+    (:from :biology-research-support/FieldEquipmentRequest)
+    (:to :biology-research-support/HabitatZone)
+    (:foreign-key :biology-research-support/entityId))
+
+  (action :biology-research-support/analyze-specimen-data
+    (:target :biology-research-support/SpecimenRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Propose a pipeline analysis over recorded specimens within a habitat zone."))
+
+  (action :biology-research-support/draft-ecological-report
+    (:target :biology-research-support/EcologicalReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Prepare a new ecological report for governor review based on specimen data."))
+
+  (action :biology-research-support/flag-species-anomaly
+    (:target :biology-research-support/SpeciesAnomaly)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Surface an anomalous finding such as invasive species, disease outbreak, or population change."))
+
+  (action :biology-research-support/request-field-equipment
+    (:target :biology-research-support/FieldEquipmentRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Propose field equipment allocation for upcoming research operations."))
+
+  (action :biology-research-support/record-audit-entry
+    (:target :biology-research-support/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable entry to the audit ledger capturing a governance decision."))
+
+  (action :biology-research-support/approve-equipment-request
+    (:target :biology-research-support/FieldEquipmentRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve or reject a field equipment allocation request."))
+
+)
