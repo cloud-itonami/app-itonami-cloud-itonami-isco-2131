@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SpecimenRecord } from './SpecimenRecord.js';
-import type { SpeciesAnomaly } from './SpeciesAnomaly.js';
-import type { FieldEquipmentRequest } from './FieldEquipmentRequest.js';
+import type { Isco2131SchemeEntry } from './Isco2131SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HabitatZone {
+export namespace Isco2131Receipt {
   export type PropertyKeys =
-    | 'areaHectares'
-    | 'conservationStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'zoneName';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly habitatZone: $SingleLinkAccessor<SpecimenRecord>;
-    readonly habitatZoneRef3: $SingleLinkAccessor<SpeciesAnomaly>;
-    readonly habitatZoneRef5: $SingleLinkAccessor<FieldEquipmentRequest>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2131SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AreaHectares'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly areaHectares: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConservationStatus'
-     */
-    readonly conservationStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,12 +58,6 @@ export namespace HabitatZone {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -83,9 +70,39 @@ export namespace HabitatZone {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReceiptId'
+     */
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,41 +118,41 @@ export namespace HabitatZone {
     /**
      *   property status: active
      *
-     *   display name: 'ZoneName'
+     *   display name: 'VerifiedAt'
      */
-    readonly zoneName: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HabitatZone, HabitatZone.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2131Receipt, Isco2131Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HabitatZone.Props = keyof HabitatZone.Props,
-  > = $Osdk.Instance<HabitatZone, OPTIONS, K>;
+    K extends keyof Isco2131Receipt.Props = keyof Isco2131Receipt.Props,
+  > = $Osdk.Instance<Isco2131Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HabitatZone.Props = keyof HabitatZone.Props,
+    K extends keyof Isco2131Receipt.Props = keyof Isco2131Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HabitatZone extends $ObjectTypeDefinition {
+export interface Isco2131Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HabitatZone';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2131Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HabitatZone.ObjectSet;
-    props: HabitatZone.Props;
-    linksType: HabitatZone.Links;
-    strictProps: HabitatZone.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'HabitatZone';
-    description: 'A defined geographic or ecological zone monitored for biodiversity research.';
-    displayName: 'Habitat Zone';
+    objectSet: Isco2131Receipt.ObjectSet;
+    props: Isco2131Receipt.Props;
+    linksType: Isco2131Receipt.Links;
+    strictProps: Isco2131Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2131Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2131.';
+    displayName: 'ISCO-2131 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -143,32 +160,24 @@ export interface HabitatZone extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      habitatZone: $ObjectMetadata.Link<SpecimenRecord, false>;
-      habitatZoneRef3: $ObjectMetadata.Link<SpeciesAnomaly, false>;
-      habitatZoneRef5: $ObjectMetadata.Link<FieldEquipmentRequest, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco2131SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AreaHectares'
+       *   display name: 'CanonicalTargetId'
        */
-      areaHectares: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConservationStatus'
-       */
-      conservationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,12 +193,6 @@ export interface HabitatZone extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -202,9 +205,39 @@ export interface HabitatZone extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReceiptId'
+       */
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,25 +253,25 @@ export interface HabitatZone extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ZoneName'
+       *   display name: 'VerifiedAt'
        */
-      zoneName: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.HabitatZone';
+    rid: 'ri.Isco2131Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HabitatZone = {
+export const Isco2131Receipt = {
   type: 'object',
-  apiName: 'HabitatZone',
+  apiName: 'Isco2131Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HabitatZone',
+    rid: 'ri.Isco2131Receipt',
   },
-} satisfies HabitatZone & { internalDoNotUseMetadata: { rid: string } } as HabitatZone;
+} satisfies Isco2131Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2131Receipt;
